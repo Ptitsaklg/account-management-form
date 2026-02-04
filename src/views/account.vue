@@ -30,6 +30,7 @@ onMounted(() => {
           height="20"
           viewBox="0 0 20 20"
           fill="none"
+          xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
           <circle
@@ -65,11 +66,19 @@ onMounted(() => {
         <div></div>
       </div>
 
-      <AccountItem/>
+      <AccountItem
+        v-for="account in store.accounts"
+        :key="account.id"
+        :account="account"
+        @update="store.updateAccount"
+        @remove="store.removeAccount"
+      />
     </div>
   </div>
 
-
+  <!-- <pre class="debug">
+  {{ JSON.stringify(store.accounts, null, 2) }}
+  </pre> -->
 </template>
 
 
@@ -139,4 +148,14 @@ onMounted(() => {
   color: #9ea7b5;
 }
 
+/* Удалить debug */
+/* .debug {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f7fafc;
+  border: 1px dashed #cbd5e0;
+  font-size: 0.75rem;
+  color: #2d3748;
+  overflow: auto;
+} */
 </style>

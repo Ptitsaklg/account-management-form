@@ -7,3 +7,7 @@ export function parseLabels(value: string): LabelItem[] {
     .filter(Boolean)
     .map(text => ({ text }));
 }
+
+export function stringifyLabels(labels: LabelItem[]): string {
+  return labels.map(l => l.text).join('; ');
+}
